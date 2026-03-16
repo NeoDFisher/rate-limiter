@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rate-limiter"
+version = "1.0.0"
+description = "Rate limiting library with token bucket, sliding window, and fixed window algorithms"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+redis = ["redis>=4.0"]
+dev   = ["pytest>=7.0"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["rate_limiter*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
